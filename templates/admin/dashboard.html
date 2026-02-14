@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-8 text-gray-800">Admin Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-500">
+        <div class="flex items-center">
+            <div class="p-3 rounded-full bg-blue-100 text-blue-500 mr-4">
+                <i class="fas fa-bed fa-2x"></i>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm font-uppercase font-bold">Total Rooms</p>
+                <p class="text-2xl font-bold text-gray-800">{{ total_rooms }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+        <div class="flex items-center">
+            <div class="p-3 rounded-full bg-green-100 text-green-500 mr-4">
+                <i class="fas fa-door-open fa-2x"></i>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm font-uppercase font-bold">Available Rooms</p>
+                <p class="text-2xl font-bold text-gray-800">{{ available_rooms }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+        <div class="flex items-center">
+            <div class="p-3 rounded-full bg-red-100 text-red-500 mr-4">
+                <i class="fas fa-door-closed fa-2x"></i>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm font-uppercase font-bold">Occupied Rooms</p>
+                <p class="text-2xl font-bold text-gray-800">{{ occupied_rooms }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-yellow-500">
+        <div class="flex items-center">
+            <div class="p-3 rounded-full bg-yellow-100 text-yellow-500 mr-4">
+                <i class="fas fa-users fa-2x"></i>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm font-uppercase font-bold">Total Students</p>
+                <p class="text-2xl font-bold text-gray-800">{{ total_students }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-xl font-bold mb-4">Quick Actions</h3>
+        <div class="space-y-4">
+            <a href="{{ url_for('admin.add_room') }}"
+                class="block w-full text-center bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Add New Room
+            </a>
+            <a href="{{ url_for('admin.allocate_student') }}"
+                class="block w-full text-center bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                Allocate Room
+            </a>
+            <a href="{{ url_for('admin.add_menu') }}"
+                class="block w-full text-center bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded">
+                Update Menu
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

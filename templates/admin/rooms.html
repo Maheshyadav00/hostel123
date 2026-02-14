@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Manage Rooms</h1>
+    <a href="{{ url_for('admin.add_room') }}"
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+        <i class="fas fa-plus mr-2"></i>Add Room
+    </a>
+</div>
+
+<div class="bg-white shadow-md rounded my-6 overflow-x-auto">
+    <table class="min-w-full table-auto">
+        <thead>
+            <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                <th class="py-3 px-6 text-left">Room No</th>
+                <th class="py-3 px-6 text-left">Floor</th>
+                <th class="py-3 px-6 text-center">Capacity</th>
+                <th class="py-3 px-6 text-center">Occupancy</th>
+                <th class="py-3 px-6 text-center">Price</th>
+                <th class="py-3 px-6 text-center">Status</th>
+                <th class="py-3 px-6 text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="text-gray-600 text-sm font-light">
+            {% for room in rooms %}
+            <tr class="border-b border-gray-200 hover:bg-gray-100">
+                <td class="py-3 px-6 text-left whitespace-nowrap">
+                    <span class="font-medium">{{ room.room_number }}</span>
+                </td>
+                <td class="py-3 px-6 text-left">
+                    {{ room.floor }}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    {{ room.capacity }}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    {{ room.current_occupancy }}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    ${{ room.price }}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    {% if room.is_available %}
+                    <span class="bg-green-200 text-green-600 py-1 px-3 rounded-full text-xs">Available</span>
+                    {% else %}
+                    <span class="bg-red-200 text-red-600 py-1 px-3 rounded-full text-xs">Full</span>
+                    {% endif %}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    <div class="flex item-center justify-center">
+                        <a href="{{ url_for('admin.edit_room', id=room.id) }}"
+                            class="w-4 mr-2 transform hover:text-purple-500 hover:scale-110">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{{ url_for('admin.delete_room', id=room.id) }}"
+                            class="w-4 mr-2 transform hover:text-red-500 hover:scale-110"
+                            onclick="return confirm('Are you sure?')">
+                            <i class="fas fa-trash-alt"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

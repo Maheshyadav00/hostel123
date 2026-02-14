@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Manage Students</h1>
+    <a href="{{ url_for('admin.allocate_student') }}"
+        class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+        <i class="fas fa-plus mr-2"></i>Allocate Room
+    </a>
+</div>
+
+<div class="bg-white shadow-md rounded my-6 overflow-x-auto">
+    <table class="min-w-full table-auto">
+        <thead>
+            <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                <th class="py-3 px-6 text-left">Name</th>
+                <th class="py-3 px-6 text-left">Email</th>
+                <th class="py-3 px-6 text-center">Room</th>
+                <th class="py-3 px-6 text-center">Floor</th>
+                <th class="py-3 px-6 text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="text-gray-600 text-sm font-light">
+            {% for student in students %}
+            <tr class="border-b border-gray-200 hover:bg-gray-100">
+                <td class="py-3 px-6 text-left whitespace-nowrap">
+                    <span class="font-medium">{{ student.name }}</span>
+                </td>
+                <td class="py-3 px-6 text-left">
+                    {{ student.email }}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    {% if student.allocation %}
+                    <span class="bg-blue-200 text-blue-600 py-1 px-3 rounded-full text-xs font-bold">Room {{
+                        student.allocation.room.room_number }}</span>
+                    {% else %}
+                    <span class="bg-yellow-200 text-yellow-600 py-1 px-3 rounded-full text-xs">Not Allocated</span>
+                    {% endif %}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    {% if student.allocation %}
+                    {{ student.allocation.room.floor }}
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td class="py-3 px-6 text-center">
+                    {% if student.allocation %}
+                    <a href="{{ url_for('admin.deallocate_student', user_id=student.id) }}"
+                        class="text-red-500 hover:text-red-700 font-bold text-xs"
+                        onclick="return confirm('Remove student from room?')">
+                        Remove
+                    </a>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
